@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add to Cart - Mian Ecommerce</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* ── TOP NAVBAR ─────────────────────────────── */
+    .top-navbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 10px 24px;
+    }
+
+    .logo-box {
+      background: #1677ff;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1677ff;
+      margin-left: 8px;
+      text-decoration: none;
+    }
+
+    .search-wrapper {
+      display: flex;
+      border: 1.5px solid #d9d9d9;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .search-wrapper input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    .search-wrapper .btn-search {
+      background: #1677ff;
+      color: #fff;
+      border: none;
+      padding: 8px 22px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .top-icons {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .top-icons .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #555;
+      font-size: 0.7rem;
+      text-decoration: none;
+    }
+
+    .top-icons .icon-item i {
+      font-size: 1.25rem;
+      color: #666;
+    }
+
+    /* ── CART ───────────────────────────────────── */
+    .cart-header {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    .cart-count {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .cart-item {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #f9f9f9;
+      flex-shrink: 0;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-meta {
+      font-size: 0.75rem;
+      color: #999;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .cart-item-actions a {
+      font-size: 0.8rem;
+      color: #1677ff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .cart-item-actions a:hover {
+      text-decoration: underline;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-control {
+      background: #fff;
+      border: 1.5px solid #e0e0e0;
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .qty-control:hover {
+      background: #f0f0f0;
+    }
+
+    .qty-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .cart-item-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #222;
+      min-width: 80px;
+      text-align: right;
+    }
+
+    .summary-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-card h6 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid #e8e8e8;
+      margin-top: 10px;
+      padding-top: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .btn-checkout {
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+
+    .btn-checkout:hover {
+      background: #229954;
+    }
+
+    .btn-apply {
+      background: #1677ff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .payment-icons {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .payment-icon {
+      background: #f0f0f0;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.7rem;
+      color: #666;
+    }
+
+    /* ── SAVED FOR LATER ────────────────────────── */
+    .saved-section {
+      margin-top: 40px;
+    }
+
+    .saved-section h5 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    .saved-item {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .saved-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .saved-item-title {
+      font-size: 0.85rem;
+      color: #222;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .saved-item-price {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e74c3c;
+      margin-bottom: 12px;
+    }
+
+    .btn-move-cart {
+      background: #1677ff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-move-cart:hover {
+      background: #0e5fd8;
+    }
+
+    .promo-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .promo-input-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .promo-input-group input {
+      flex: 1;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════ TOP NAVBAR ══════════════════════ -->
+  <div class="top-navbar">
+    <div class="d-flex align-items-center">
+      <a href="index.html" class="d-flex align-items-center text-decoration-none" style="flex:1;">
+        <span class="brand-name"><img src="public/Brand/logo-colored.png" alt="" srcset=""></span>
+      </a>
+      <div class="search-wrapper mx-auto" style="flex:2; max-width:560px;">
+        <input type="text" placeholder="Search" />
+        <button class="btn-search">Search</button>
+      </div>
+      <div class="top-icons" style="flex:1; justify-content:flex-end;">
+        <a href="#" class="icon-item"><i class="bi bi-person"></i><span>Profile</span></a>
+        <a href="#" class="icon-item"><i class="bi bi-chat-left-text"></i><span>Message</span></a>
+        <a href="#" class="icon-item"><i class="bi bi-heart"></i><span>Orders</span></a>
+        <a href="#" class="icon-item"><i class="bi bi-cart3"></i><span>My cart</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ CART CONTENT ══════════════════════ -->
+  <div class="container-fluid px-3 py-4">
+    <div class="row">
+
+      <!-- LEFT: CART ITEMS -->
+      <div class="col-lg-8">
+        <h4 class="cart-header">My cart <span class="cart-count">(3)</span></h4>
+
+        <!-- Cart Item 1 -->
+        <div class="cart-item">
+          <img src="Image/cloth/1.jpg" alt="T-shirt" class="cart-item-image" />
+          <div class="cart-item-details">
+            <div class="cart-item-title">T-shirt with multiple colors, for men and lady</div>
+            <div class="cart-item-meta">Size: M, Color: Blue</div>
+            <div class="cart-item-actions">
+              <a href="#">Remove</a>
+              <a href="#">Save for later</a>
+            </div>
+          </div>
+          <div class="cart-item-qty">
+            <div class="qty-control">-</div>
+            <div class="qty-value">2</div>
+            <div class="qty-control">+</div>
+          </div>
+          <div class="cart-item-price">$75.00</div>
+        </div>
+
+        <!-- Cart Item 2 -->
+        <div class="cart-item">
+          <img src="Image/cloth/2.jpg" alt="Jeans" class="cart-item-image" />
+          <div class="cart-item-details">
+            <div class="cart-item-title">T-shirt with nice colors, for men and lady</div>
+            <div class="cart-item-meta">Size: L, Color: Navy</div>
+            <div class="cart-item-actions">
+              <a href="#">Remove</a>
+              <a href="#">Save for later</a>
+            </div>
+          </div>
+          <div class="cart-item-qty">
+            <div class="qty-control">-</div>
+            <div class="qty-value">1</div>
+            <div class="qty-control">+</div>
+          </div>
+          <div class="cart-item-price">$32.00</div>
+        </div>
+
+        <!-- Cart Item 3 -->
+        <div class="cart-item">
+          <img src="Image/cloth/5.jpg" alt="Jacket" class="cart-item-image" />
+          <div class="cart-item-details">
+            <div class="cart-item-title">Bags with cute colors, for men and lady</div>
+            <div class="cart-item-meta">Size: XL, Color: Brown</div>
+            <div class="cart-item-actions">
+              <a href="#">Remove</a>
+              <a href="#">Save for later</a>
+            </div>
+          </div>
+          <div class="cart-item-qty">
+            <div class="qty-control">-</div>
+            <div class="qty-value">3</div>
+            <div class="qty-control">+</div>
+          </div>
+          <div class="cart-item-price">$105.50</div>
+        </div>
+
+        <!-- Back to shop button -->
+        <div class="mt-3">
+          <a href="product-listing.html" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> Back to shop
+          </a>
+        </div>
+
+        <!-- SAVED FOR LATER -->
+        <div class="saved-section">
+          <h5>Saved for later</h5>
+          <div class="row g-3">
+            <div class="col-lg-3 col-md-4 col-6">
+              <div class="saved-item">
+                <img src="Image/tech/5.jpg" alt="Laptop" />
+                <div class="saved-item-title">Boosted HeadPhones</div>
+                <div class="saved-item-price">$99.50</div>
+                <button class="btn-move-cart">Move to cart</button>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6">
+              <div class="saved-item">
+                <img src="Image/tech/1.jpg" alt="Phone" />
+                <div class="saved-item-title">New Mobiles</div>
+                <div class="saved-item-price">$85.00</div>
+                <button class="btn-move-cart">Move to cart</button>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6">
+              <div class="saved-item">
+                <img src="Image/tech/8.jpg" alt="Watch" />
+                <div class="saved-item-title">Smart Watch</div>
+                <div class="saved-item-price">$89.00</div>
+                <button class="btn-move-cart">Move to cart</button>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6">
+              <div class="saved-item">
+                <img src="Image/tech/9.jpg" alt="Camera" />
+                <div class="saved-item-title">Premium HeadPhones</div>
+                <div class="saved-item-price">$99.00</div>
+                <button class="btn-move-cart">Move to cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: SUMMARY -->
+      <div class="col-lg-4">
+        <div class="summary-card">
+          <h6>Have a coupon?</h6>
+          <div class="promo-input-group">
+            <input type="text" placeholder="Add promo code" />
+            <button class="btn-apply">Apply</button>
+          </div>
+
+          <div class="promo-section">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span>$160.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Discount:</span>
+              <span class="text-danger">-$17.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax:</span>
+              <span>$14.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total:</span>
+              <span>$157.00</span>
+            </div>
+          </div>
+
+          <button class="btn-checkout">Checkout</button>
+
+          <div class="payment-icons">
+            <span class="payment-icon"><i class="bi bi-credit-card"></i> Visa</span>
+            <span class="payment-icon"><i class="bi bi-credit-card"></i> Mastercard</span>
+            <span class="payment-icon"><i class="bi bi-paypal"></i> PayPal</span>
+            <span class="payment-icon"><i class="bi bi-wallet2"></i> Wallet</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- footer -->
+  <footer class="w-full bg-white border-t border-gray-200">
+    <div class="bg-[#f3f4f6] py-10 px-4 text-center">
+      <h2 class="text-xl font-bold text-gray-800">Subscribe on our newsletter</h2>
+      <p class="text-gray-500 mb-6">Get daily news on upcoming offers from many suppliers all over the world</p>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-2 max-w-md mx-auto">
+        <div class="relative w-full">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+            <i class="fas fa-envelope"></i>
+          </span>
+          <input type="email" placeholder="Email"
+            class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <button
+          class="w-full sm:w-auto bg-blue-600 text-white px-6 py-2 rounded-md font-medium hover:bg-blue-700 transition">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+
+        <div class="col-span-2 lg:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="bg-blue-500 p-2 rounded-md">
+              <i class="fas fa-shopping-bag text-white text-xl"></i>
+            </div>
+            <span class="text-2xl font-bold text-blue-400">Brand</span>
+          </div>
+          <p class="text-gray-500 mb-4 max-w-xs">
+            Best information about the company gies here but now lorem ipsum is
+          </p>
+          <div class="flex gap-2">
+            <a href="#"
+              class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white hover:bg-gray-400"><i
+                class="fab fa-facebook-f"></i></a>
+            <a href="#"
+              class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white hover:bg-gray-400"><i
+                class="fab fa-twitter"></i></a>
+            <a href="#"
+              class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white hover:bg-gray-400"><i
+                class="fab fa-linkedin-in"></i></a>
+            <a href="#"
+              class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white hover:bg-gray-400"><i
+                class="fab fa-instagram"></i></a>
+            <a href="#"
+              class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white hover:bg-gray-400"><i
+                class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-gray-800 mb-4">About</h3>
+          <ul class="text-gray-500 space-y-2">
+            <li><a href="#" class="hover:underline">About Us</a></li>
+            <li><a href="#" class="hover:underline">Find store</a></li>
+            <li><a href="#" class="hover:underline">Categories</a></li>
+            <li><a href="#" class="hover:underline">Blogs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-gray-800 mb-4">Partnership</h3>
+          <ul class="text-gray-500 space-y-2">
+            <li><a href="#" class="hover:underline">About Us</a></li>
+            <li><a href="#" class="hover:underline">Find store</a></li>
+            <li><a href="#" class="hover:underline">Categories</a></li>
+            <li><a href="#" class="hover:underline">Blogs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-gray-800 mb-4">Information</h3>
+          <ul class="text-gray-500 space-y-2">
+            <li><a href="#" class="hover:underline">Help Center</a></li>
+            <li><a href="#" class="hover:underline">Money Refund</a></li>
+            <li><a href="#" class="hover:underline">Shipping</a></li>
+            <li><a href="#" class="hover:underline">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-gray-800 mb-4">For users</h3>
+          <ul class="text-gray-500 space-y-2">
+            <li><a href="#" class="hover:underline">Login</a></li>
+            <li><a href="#" class="hover:underline">Register</a></li>
+            <li><a href="#" class="hover:underline">Settings</a></li>
+            <li><a href="#" class="hover:underline">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-2 lg:col-span-1">
+          <h3 class="font-bold text-gray-800 mb-4">Get app</h3>
+          <div class="flex flex-col gap-2">
+            <a href="#"><img
+                src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                alt="App Store" class="h-10 w-32"></a>
+            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                alt="Google Play" class="h-10 w-32"></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="bg-[#eeeeee] py-4">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-gray-600 text-sm">
+        <p>© 2026 Ecommerce.</p>
+        <div class="flex items-center gap-2 mt-2 sm:mt-0">
+          <img src="https://flagcdn.com/w20/us.png" alt="US Flag" class="w-5 h-3">
+          <span>English</span>
+          <i class="fas fa-chevron-up ml-1 text-xs"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
